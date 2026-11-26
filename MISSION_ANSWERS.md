@@ -114,7 +114,7 @@ Implemented the Part 6 agent in `06-lab-complete/`: environment config, API-key 
 
 ## CP6 — Cloud Deployment
 
-The Render Web Service is live at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com. Production `/health` and Redis-backed `/ready` both passed with HTTP 200; unauthenticated `/ask` returned 401. The account owner's authenticated `/ask` test returned 200 with an answer. See `DEPLOYMENT.md` for the exact results. Cloud screenshots have not yet been saved to the repository.
+The Render Web Service is live at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com. Production `/health` and Redis-backed `/ready` both passed with HTTP 200; unauthenticated `/ask` returned 401. The account owner's authenticated `/ask` test returned 200 with an answer. See `DEPLOYMENT.md` for the exact results. Public `/health` and `/ready` screenshots are in the repository; dashboard and authenticated response screenshots still need to be copied from the account owner's browser.
 
 ## CP7 — Benchmark Local
 

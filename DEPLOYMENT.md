@@ -58,4 +58,8 @@ The Web Service runs the Dockerfile in `06-lab-complete/`. The repository also i
 
 ## Screenshots
 
-Local benchmark and observability screenshots are in `screenshots/`. The public production health and readiness results are recorded above. The account owner provided an authenticated `/ask` response screenshot in the conversation; a copy and a Render dashboard screenshot have not yet been saved in this repository.
+- [Service running in production](screenshots/running.png)
+- [Redis readiness](screenshots/ready.png)
+- Local benchmark and observability screenshots are also in `screenshots/`.
+
+The account owner provided an authenticated `/ask` response screenshot in the conversation; a copy and a Render dashboard screenshot have not yet been saved in this repository.
