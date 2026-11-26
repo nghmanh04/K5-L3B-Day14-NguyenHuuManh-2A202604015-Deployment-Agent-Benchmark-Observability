@@ -66,6 +66,7 @@ The quality-gate workflow is `.github/workflows/eval.yml`; it runs v2 against th
 - [x] Jaeger slow trace search (>1 s): `screenshots/jaeger-slow-trace.png`.
 - [x] Jaeger slow trace detail (LLM span 1,689 ms): `screenshots/jaeger-slow-trace-detail.png`.
 - [x] Jaeger error traces (`error=true`): `screenshots/jaeger-error-trace.png`.
+- [x] Jaeger error trace detail (HTTP 503 and failed LLM span): `screenshots/jaeger-error-trace-detail.png`.
 - [x] Prometheus screenshot with `AgentHighErrorRate` and `AgentHighLatencyP95` firing: `screenshots/prometheus-alert-firing.png`.
 - [x] Prometheus screenshot with `LLMCostBurnRateHigh` firing: `screenshots/prometheus-cost-alert-firing.png`.
 - [x] Prometheus screenshot with `AgentInstanceDown` firing: `screenshots/prometheus-instance-down-firing.png`.
@@ -93,6 +94,8 @@ Experiment E is a semantic quality failure; detect it with golden-dataset evalua
 ```json
 {"ts": "2026-11-26T11:45:06.535536+00:00", "level": "INFO", "service": "observable-agent", "instance": "d15b40669e82", "event": "llm_call", "trace_id": "4505f5034066da84e1c80b4ac7e7b014", "span_id": "2e3de898fc79f6de", "request_id": "0b9e06ab8052", "model": "mock-llm-small", "agent_version": "v2", "input_tokens": 79, "output_tokens": 46, "cost_usd": 3.9e-05, "llm_ms": 1689.0}
 ```
+
+- Error trace ID: `b8391e4a2339f1f2635442d4855f6a12`. The Jaeger detail screenshot shows HTTP **503** and error marks on the `chat mock-llm-small` span. The raw trace in `reports/jaeger_error_trace.json` records an `exception` event with type `utils.mock_llm.LLMError` and message `Upstream LLM error: 503 Service Unavailable (mock)`; `reports/jaeger_error_log.jsonl` contains the matching `llm_error` and HTTP 503 logs.
 
 ## 5. Benchmark scaling (production, Locust headless, 100 users, 2 minutes)
 
