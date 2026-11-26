@@ -73,7 +73,7 @@ Compose declares agent, Redis, Qdrant and Nginx. Agent uses the internal network
 
 - The final agent in `06-lab-complete/` is deployed on Render at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com.
 - A Render Key Value instance supplies Redis through the Web Service's private `REDIS_URL`; the service reports `environment=production`.
-- Public checks on 2026-11-26: `GET /health` returned **200**, `GET /ready` returned **200** with `{"ready":true}`, and `POST /ask` without an API key returned **401**. The responses are saved in `reports/render_smoke.json`. An authenticated cloud `/ask` call remains to be verified with the secret held by the account owner.
+- Public checks on 2026-11-26: `GET /health` returned **200**, `GET /ready` returned **200** with `{"ready":true}`, and `POST /ask` without an API key returned **401**. The responses are saved in `reports/render_smoke.json`. The account owner also ran `POST /ask` with the configured API key in the public `/docs` UI; the screenshot showed **200** and a JSON `answer`. The secret was not shared.
 
 ### Exercise 3.3 — Cloud Run pipeline
 
@@ -114,7 +114,7 @@ Implemented the Part 6 agent in `06-lab-complete/`: environment config, API-key 
 
 ## CP6 — Cloud Deployment
 
-The Render Web Service is live at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com. Production `/health` and Redis-backed `/ready` both passed with HTTP 200; unauthenticated `/ask` returned 401. See `DEPLOYMENT.md` for the exact results. The authenticated cloud `/ask` check and Render dashboard screenshot remain outstanding.
+The Render Web Service is live at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com. Production `/health` and Redis-backed `/ready` both passed with HTTP 200; unauthenticated `/ask` returned 401. The account owner's authenticated `/ask` test returned 200 with an answer. See `DEPLOYMENT.md` for the exact results. Cloud screenshots have not yet been saved to the repository.
 
 ## CP7 — Benchmark Local
 

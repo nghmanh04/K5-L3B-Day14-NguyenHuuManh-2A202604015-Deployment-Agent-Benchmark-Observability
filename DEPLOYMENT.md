@@ -2,7 +2,7 @@
 
 ## Status
 
-The agent is deployed on Render at the public URL below. The production health and Redis readiness checks pass.
+The agent is deployed on Render at the public URL below. The production health, Redis readiness, and authenticated API checks pass.
 
 ## Public URL
 
@@ -21,8 +21,9 @@ Checked on 2026-11-26 (Asia/Saigon):
 | `GET /health` | 200, `{"status":"ok","environment":"production"}` | Web service is running in production mode. |
 | `GET /ready` | 200, `{"ready":true}` | Redis is reachable from the Web Service. |
 | `POST /ask` without `X-API-Key` | 401 | API authentication rejects an unauthenticated request. |
+| `POST /ask` with the configured `X-API-Key` and `{"question":"hello","user_id":"string"}` | 200, JSON answer | The account owner ran this request in the public `/docs` UI and provided a screenshot of the response. |
 
-An authenticated `/ask` request has not yet been verified because the API key is kept in Render and was not provided to this workspace.
+The authenticated response was observed in the account owner's screenshot on 2026-11-26 at 10:35:41 GMT. The API key was not shared or recorded.
 
 The machine-readable results are saved in `reports/render_smoke.json`.
 
@@ -49,7 +50,7 @@ The Web Service requires these Environment settings. The public checks confirm `
 - `RATE_LIMIT_PER_MINUTE=10`
 - `DAILY_BUDGET_USD=1.0`
 
-The local checker accepts `--public-url` for a public `/health` check; it does not test the cloud `/ready` or authenticated `/ask` endpoints. The remaining cloud check is an authenticated `/ask` request using the API key on the user's own machine.
+The local checker accepts `--public-url` for a public `/health` check; it does not test the cloud `/ready` or authenticated `/ask` endpoints. Those endpoints were verified separately as recorded above.
 
 ## Deployment source
 
@@ -57,4 +58,4 @@ The Web Service runs the Dockerfile in `06-lab-complete/`. The repository also i
 
 ## Screenshots
 
-Local benchmark and observability screenshots are in `screenshots/`. The public production health and readiness results are recorded above. A Render dashboard screenshot and authenticated `/ask` evidence have not been captured.
+Local benchmark and observability screenshots are in `screenshots/`. The public production health and readiness results are recorded above. The account owner provided an authenticated `/ask` response screenshot in the conversation; a copy and a Render dashboard screenshot have not yet been saved in this repository.
