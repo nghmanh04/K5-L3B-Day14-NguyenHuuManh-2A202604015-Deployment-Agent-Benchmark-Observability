@@ -2,7 +2,7 @@
 
 ## Status
 
-The agent is deployed on Render at the public URL below. The deployment is live, but the readiness check currently fails because Redis is unavailable. The service also reports `environment=development`, so the Render environment configuration still needs to be applied.
+The agent is deployed on Render at the public URL below. The production health and Redis readiness checks pass.
 
 ## Public URL
 
@@ -14,15 +14,15 @@ Checked on 2026-11-26 (Asia/Saigon):
 
 | Request | Result | Meaning |
 | --- | --- | --- |
-| `GET /health` | 200, `{"status":"ok","environment":"development"}` | Web service is running; production mode is not set. |
-| `GET /ready` | 503, `Redis unavailable` | Redis connection is not working. |
+| `GET /health` | 200, `{"status":"ok","environment":"production"}` | Web service is running in production mode. |
+| `GET /ready` | 200, `{"ready":true}` | Redis is reachable from the Web Service. |
 | `POST /ask` without `X-API-Key` | 401 | API authentication rejects an unauthenticated request. |
 
-An authenticated `/ask` request and production readiness have not yet been verified.
+An authenticated `/ask` request has not yet been verified because the API key is kept in Render and was not provided to this workspace.
 
-## Render configuration to finish
+## Render configuration
 
-In the Web Service's **Environment** page, set:
+The Web Service requires these Environment settings. The public checks confirm `ENVIRONMENT` and Redis connectivity, but masked dashboard values for the other variables were not independently verified:
 
 - `ENVIRONMENT=production`
 - `REDIS_URL` to the **Internal URL** shown under **Connect** for the Render Key Value service (in the same region as the Web Service).
@@ -30,7 +30,7 @@ In the Web Service's **Environment** page, set:
 - `RATE_LIMIT_PER_MINUTE=10`
 - `DAILY_BUDGET_USD=1.0`
 
-Choose **Save, rebuild, and deploy**. Then verify `/health` reports `production`, `/ready` returns 200, unauthenticated `/ask` returns 401, and an authenticated `/ask` request returns 200. The local checker accepts `--public-url` for a public `/health` check; it does not test the cloud `/ready` or authenticated `/ask` endpoints.
+The local checker accepts `--public-url` for a public `/health` check; it does not test the cloud `/ready` or authenticated `/ask` endpoints. The remaining cloud check is an authenticated `/ask` request using the API key on the user's own machine.
 
 ## Deployment source
 
@@ -38,4 +38,4 @@ The Web Service runs the Dockerfile in `06-lab-complete/`. The repository also i
 
 ## Screenshots
 
-Local benchmark and observability screenshots are in `screenshots/`. Render dashboard and completed production verification screenshots are pending successful Redis configuration.
+Local benchmark and observability screenshots are in `screenshots/`. The public production health and readiness results are recorded above. A Render dashboard screenshot and authenticated `/ask` evidence have not been captured.
