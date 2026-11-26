@@ -2,32 +2,40 @@
 
 ## Status
 
-Deployment configuration is prepared in `06-lab-complete/`. No public service has been deployed from this workspace, so there is no URL or cloud screenshot to report.
-
-## Target
-
-Railway (`06-lab-complete/railway.toml`) or Render (`06-lab-complete/render.yaml`). The service requires a reachable Redis instance; `/health` is the liveness endpoint and `/ready` verifies Redis connectivity.
-
-## Environment variables
-
-- `PORT` — supplied by the platform (default 8000 locally)
-- `ENVIRONMENT` — `production`
-- `AGENT_API_KEY` — generate/set as a platform secret; never commit the value
-- `REDIS_URL` — private connection URL for the provisioned Redis service
-- `RATE_LIMIT_PER_MINUTE` — defaults to 10
-- `DAILY_BUDGET_USD` — defaults to 1.0
-
-## Deploy steps
-
-1. Create a Redis service and copy its private URL into the agent service’s `REDIS_URL` setting.
-2. Deploy the `06-lab-complete/` directory using its Dockerfile.
-3. Set a strong `AGENT_API_KEY` in the platform’s secret/environment settings.
-4. After deployment, record the public URL here and verify `/health` and `/ready` return 200, unauthenticated `/ask` returns 401, and authenticated `/ask` returns 200.
+The agent is deployed on Render at the public URL below. The deployment is live, but the readiness check currently fails because Redis is unavailable. The service also reports `environment=development`, so the Render environment configuration still needs to be applied.
 
 ## Public URL
 
-Not deployed.
+https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com
+
+## Verified endpoints
+
+Checked on 2026-11-26 (Asia/Saigon):
+
+| Request | Result | Meaning |
+| --- | --- | --- |
+| `GET /health` | 200, `{"status":"ok","environment":"development"}` | Web service is running; production mode is not set. |
+| `GET /ready` | 503, `Redis unavailable` | Redis connection is not working. |
+| `POST /ask` without `X-API-Key` | 401 | API authentication rejects an unauthenticated request. |
+
+An authenticated `/ask` request and production readiness have not yet been verified.
+
+## Render configuration to finish
+
+In the Web Service's **Environment** page, set:
+
+- `ENVIRONMENT=production`
+- `REDIS_URL` to the **Internal URL** shown under **Connect** for the Render Key Value service (in the same region as the Web Service).
+- `AGENT_API_KEY` to a strong secret if it is not already set. Keep its value out of this repository and chat.
+- `RATE_LIMIT_PER_MINUTE=10`
+- `DAILY_BUDGET_USD=1.0`
+
+Choose **Save, rebuild, and deploy**. Then verify `/health` reports `production`, `/ready` returns 200, unauthenticated `/ask` returns 401, and an authenticated `/ask` request returns 200. The local checker accepts `--public-url` for a public `/health` check; it does not test the cloud `/ready` or authenticated `/ask` endpoints.
+
+## Deployment source
+
+The Web Service runs the Dockerfile in `06-lab-complete/`. The repository also includes `06-lab-complete/render.yaml` for Blueprint based deployment.
 
 ## Screenshots
 
-Not available; deployment has not been run.
+Local benchmark and observability screenshots are in `screenshots/`. Render dashboard and completed production verification screenshots are pending successful Redis configuration.
