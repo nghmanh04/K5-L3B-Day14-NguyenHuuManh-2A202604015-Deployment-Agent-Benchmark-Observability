@@ -66,6 +66,8 @@ The quality-gate workflow is `.github/workflows/eval.yml`; it runs v2 against th
 - [x] Jaeger slow trace search (>1 s): `screenshots/jaeger-slow-trace.png`.
 - [x] Jaeger error traces (`error=true`): `screenshots/jaeger-error-trace.png`.
 - [x] Prometheus screenshot with `AgentHighErrorRate` and `AgentHighLatencyP95` firing: `screenshots/prometheus-alert-firing.png`.
+- [x] Prometheus screenshot with `LLMCostBurnRateHigh` firing: `screenshots/prometheus-cost-alert-firing.png`.
+- [x] Prometheus screenshot with `AgentInstanceDown` firing: `screenshots/prometheus-instance-down-firing.png`.
 - [x] Prometheus scraped all three agent replicas (`up=1`).
 
 ### 4.2 Fault experiments
@@ -74,11 +76,13 @@ The quality-gate workflow is `.github/workflows/eval.yml`; it runs v2 against th
 |---|---|---|---|---|
 | A | `MOCK_ERROR_RATE=0.20` | `AgentHighErrorRate` firing | Within the 2-minute run | Error rate / request count |
 | B | `MOCK_SLOW_RATE=0.30` | `AgentHighLatencyP95` firing (together with the error alert) | Within the 2-minute run | p95 latency |
-| C | `LLM_MODEL=mock-llm-large` | pending CP8 | pending CP8 | pending CP8 |
-| D | Pause one agent instance | pending CP8 | pending CP8 | pending CP8 |
+| C | `LLM_MODEL=mock-llm-large` | `LLMCostBurnRateHigh` firing | Observed within 2m 32s of load start; rule pending at 10:40:07 UTC | Cost burn rate; ~43.8 USD/hour at capture |
+| D | Pause `day14-obs-agent-1` | `AgentInstanceDown` firing | Observed within 1m 11s of pause; rule pending at 10:43:17 UTC | Agent instances up; Locust recorded 29 HTTP 504s |
 | E | `AGENT_VERSION=v1` | None expected; quality regression needs eval | n/a | Quality evaluation |
 
-Experiment E is a semantic quality failure; detect it with golden-dataset evaluation and a canary comparison, since service latency and availability can remain healthy.
+Experiment C used 80 users for 3 minutes. Locust recorded 7,449 `/ask` requests with 69 expected mock 503s, and p95 rose to 1,100 ms. Its CSVs are under `06-lab-complete/benchmark-observability/production/benchmark-results/model_large_*`; the alert snapshot is `reports/model_large_alert.json`. Experiment D used 30 users for 55 seconds; 669 `/ask` requests had 29 gateway timeouts and 3 mock 503s. Its CSVs are `instance_paused_*`, and the alert snapshot is `reports/instance_paused_alert.json`. The paused container was unpaused afterward. Reported detection times are bounded by polling intervals rather than exact transition timestamps.
+
+Experiment E is a semantic quality failure; detect it with golden-dataset evaluation and a canary comparison, since service latency and availability can remain healthy. The v1 baseline scored 1/23 on the golden dataset versus v2's 23/23.
 
 ### 4.3 Trace investigation
 

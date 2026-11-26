@@ -1,0 +1,8 @@
+﻿{
+    "observed_at_utc":  "2026-11-26T10:42:25.6749450Z",
+    "experiment":  "LLM_MODEL=mock-llm-large",
+    "alert":  "LLMCostBurnRateHigh",
+    "state":  "firing",
+    "active_at":  "2026-11-26T10:40:07.571501534Z",
+    "value":  "4.3809626693637064e+01"
+}
