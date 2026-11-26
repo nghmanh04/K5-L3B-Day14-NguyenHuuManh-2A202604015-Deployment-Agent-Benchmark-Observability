@@ -1,0 +1,28 @@
+﻿{
+    "checked_at_utc":  "2026-11-26T10:30:05.9988696Z",
+    "public_url":  "https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com",
+    "checks":  [
+                   {
+                       "status":  200,
+                       "body":  {
+                                    "status":  "ok",
+                                    "environment":  "production"
+                                },
+                       "name":  "health"
+                   },
+                   {
+                       "status":  200,
+                       "body":  {
+                                    "ready":  true
+                                },
+                       "name":  "ready"
+                   },
+                   {
+                       "status":  401,
+                       "body":  {
+                                    "detail":  "Invalid or missing X-API-Key"
+                                },
+                       "name":  "ask_without_key"
+                   }
+               ]
+}

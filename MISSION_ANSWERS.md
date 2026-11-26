@@ -1,6 +1,6 @@
 # Day 14 Lab — Mission Answers
 
-> Checkpoints were run locally wherever possible. Cloud deployment needs an authenticated platform account; all local checkpoints, including observability and alert tests, have runtime evidence below.
+> Checkpoints were run locally wherever possible. The final agent is also deployed on Render; its public health, readiness, and unauthenticated API checks are recorded below.
 
 ## CP0 — Setup
 
@@ -71,9 +71,9 @@ Compose declares agent, Redis, Qdrant and Nginx. Agent uses the internal network
 
 ### Exercise 3.1/3.2 — Railway or Render
 
-- App deploy target is prepared in `06-lab-complete/` with a Dockerfile, Railway config, and Render Blueprint.
-- Required platform settings include `AGENT_API_KEY`, `REDIS_URL`, `RATE_LIMIT_PER_MINUTE`, and `DAILY_BUDGET_USD`. Redis must be provisioned and reachable from the service.
-- Railway CLI and cloud account are not configured in this workspace. Public URL and cloud log/auth checks remain **pending external account access**; the service deployment files and required environment settings are prepared.
+- The final agent in `06-lab-complete/` is deployed on Render at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com.
+- A Render Key Value instance supplies Redis through the Web Service's private `REDIS_URL`; the service reports `environment=production`.
+- Public checks on 2026-11-26: `GET /health` returned **200**, `GET /ready` returned **200** with `{"ready":true}`, and `POST /ask` without an API key returned **401**. The responses are saved in `reports/render_smoke.json`. An authenticated cloud `/ask` call remains to be verified with the secret held by the account owner.
 
 ### Exercise 3.3 — Cloud Run pipeline
 
@@ -114,7 +114,7 @@ Implemented the Part 6 agent in `06-lab-complete/`: environment config, API-key 
 
 ## CP6 — Cloud Deployment
 
-Cloud deploy and public endpoint checks are **NOT COMPLETED**. See `DEPLOYMENT.md` for the prepared configuration and exact remaining platform steps. No service URL or screenshot is fabricated.
+The Render Web Service is live at https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com. Production `/health` and Redis-backed `/ready` both passed with HTTP 200; unauthenticated `/ask` returned 401. See `DEPLOYMENT.md` for the exact results. The authenticated cloud `/ask` check and Render dashboard screenshot remain outstanding.
 
 ## CP7 — Benchmark Local
 
@@ -126,10 +126,10 @@ Cloud deploy and public endpoint checks are **NOT COMPLETED**. See `DEPLOYMENT.m
 
 ## CP8 — Observability Stack and Submission
 
-The production Compose stack ran locally. Agent, Prometheus, Grafana, Jaeger, Nginx and Locust started; agent containers became healthy, Prometheus scraped three agents (`up=1`), and Locust CSVs were saved under `benchmark-results/`. The final scale comparison used **100 users, 10 users/s ramp, 2 minutes** for both 1 and 3 replicas. With `MOCK_ERROR_RATE=0.20` and `MOCK_SLOW_RATE=0.30`, `AgentHighErrorRate` and `AgentHighLatencyP95` both reached **firing**. Four screenshots are saved under `screenshots/`: Grafana dashboard, Jaeger traces slower than 1 second, Jaeger error traces, and the Prometheus firing alerts. The Dockerfile's Python user base was corrected after the first run exposed a missing-uvicorn crash. Cloud deployment verification remains pending a public Render URL; no cloud URL is fabricated.
+The production Compose stack ran locally. Agent, Prometheus, Grafana, Jaeger, Nginx and Locust started; agent containers became healthy, Prometheus scraped three agents (`up=1`), and Locust CSVs were saved under `benchmark-results/`. The final scale comparison used **100 users, 10 users/s ramp, 2 minutes** for both 1 and 3 replicas. With `MOCK_ERROR_RATE=0.20` and `MOCK_SLOW_RATE=0.30`, `AgentHighErrorRate` and `AgentHighLatencyP95` both reached **firing**. Four screenshots are saved under `screenshots/`: Grafana dashboard, Jaeger traces slower than 1 second, Jaeger error traces, and the Prometheus firing alerts. The Dockerfile's Python user base was corrected after the first run exposed a missing-uvicorn crash. Cloud deployment and public readiness were verified separately on Render.
 
 ## AI assistance log
 
 - Used AI assistance to implement and review the Part 6 Redis-backed production app, Docker/deployment configuration, and evaluation workflow.
 - Used AI assistance to inspect local run output, diagnose the observability image's Python user-site configuration, and correct the Dockerfile.
-- Validation and benchmark outcomes above are from local commands and generated reports; no cloud deployment or public URL was claimed.
+- Validation and benchmark outcomes above are from local commands and generated reports. Cloud health and readiness outcomes are from the public Render service.

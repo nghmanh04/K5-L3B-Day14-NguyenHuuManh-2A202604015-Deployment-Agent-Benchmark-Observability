@@ -8,6 +8,10 @@ The agent is deployed on Render at the public URL below. The production health a
 
 https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com
 
+## Platform
+
+Render Web Service with a Render Key Value instance for Redis.
+
 ## Verified endpoints
 
 Checked on 2026-11-26 (Asia/Saigon):
@@ -19,6 +23,21 @@ Checked on 2026-11-26 (Asia/Saigon):
 | `POST /ask` without `X-API-Key` | 401 | API authentication rejects an unauthenticated request. |
 
 An authenticated `/ask` request has not yet been verified because the API key is kept in Render and was not provided to this workspace.
+
+The machine-readable results are saved in `reports/render_smoke.json`.
+
+## Test commands
+
+```powershell
+$base = 'https://k5-l3b-day14-nguyenhuumanh-2a202604015.onrender.com'
+Invoke-RestMethod "$base/health"
+Invoke-RestMethod "$base/ready"
+
+# In a local PowerShell session that already has the matching AGENT_API_KEY:
+Invoke-RestMethod "$base/ask" -Method Post `
+  -Headers @{'X-API-Key'=$env:AGENT_API_KEY} `
+  -ContentType 'application/json' -Body '{"user_id":"test","question":"Hello"}'
+```
 
 ## Render configuration
 

@@ -99,4 +99,4 @@ Both runs used the same `-u 100 -r 10 -t 2m` settings and waited for healthy age
 2. More concurrency can reduce throughput when the service saturates.
 3. HTTP health metrics do not measure answer quality; eval gates catch semantic regressions.
 
-For production, I would add a quality-eval regression alert, external synthetic checks at the load-balancer boundary, and per-tenant budget and error metrics with bounded-cardinality labels. CP6 still requires an authenticated Railway/Render account before a public deployment and cloud URL can be recorded.
+For production, I would add a quality-eval regression alert, external synthetic checks at the load-balancer boundary, and per-tenant budget and error metrics with bounded-cardinality labels. CP6 is deployed on Render; public health and Redis readiness checks passed, as recorded in `DEPLOYMENT.md`.
