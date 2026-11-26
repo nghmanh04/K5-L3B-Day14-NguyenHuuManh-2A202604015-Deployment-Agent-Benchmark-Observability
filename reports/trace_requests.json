@@ -1,0 +1,122 @@
+﻿[
+    {
+        "status":  200,
+        "request":  1,
+        "duration_ms":  665,
+        "trace_id":  "dfb7b9280cbb9cad63b3c253f8f5c5d3"
+    },
+    {
+        "status":  200,
+        "request":  2,
+        "duration_ms":  1740,
+        "trace_id":  "1d1cf5e27fdf02981047b240b2ac7a71"
+    },
+    {
+        "status":  200,
+        "request":  3,
+        "duration_ms":  227,
+        "trace_id":  "e6280921504a5d168d8e32e208055461"
+    },
+    {
+        "status":  200,
+        "request":  4,
+        "duration_ms":  185,
+        "trace_id":  "a1796b436ee0b79153f7c56c64cb5a02"
+    },
+    {
+        "status":  200,
+        "request":  5,
+        "duration_ms":  241,
+        "trace_id":  "47ccb59ac7dde674c90561394bf447da"
+    },
+    {
+        "status":  200,
+        "request":  6,
+        "duration_ms":  205,
+        "trace_id":  "1c135c6b00f81c9a54d5c0a22d074df1"
+    },
+    {
+        "status":  200,
+        "request":  7,
+        "duration_ms":  232,
+        "trace_id":  "d2d329c44731fee5b8a891cae35033ad"
+    },
+    {
+        "status":  200,
+        "request":  8,
+        "duration_ms":  230,
+        "trace_id":  "0cfc81fd0cf54adbdb57fe7087485e7d"
+    },
+    {
+        "status":  200,
+        "request":  9,
+        "duration_ms":  225,
+        "trace_id":  "a8f8827a67cc1b7703107e84488bdee9"
+    },
+    {
+        "status":  200,
+        "request":  10,
+        "duration_ms":  198,
+        "trace_id":  "069ab210b7ab7922fae0f3c09656b016"
+    },
+    {
+        "status":  200,
+        "request":  11,
+        "duration_ms":  201,
+        "trace_id":  "7d7488ec8420131515b05c6c628b562f"
+    },
+    {
+        "status":  200,
+        "request":  12,
+        "duration_ms":  1729,
+        "trace_id":  "f23088d4a41b1439b77a162ee9b016a6"
+    },
+    {
+        "status":  200,
+        "request":  13,
+        "duration_ms":  1742,
+        "trace_id":  "4505f5034066da84e1c80b4ac7e7b014"
+    },
+    {
+        "status":  200,
+        "request":  14,
+        "duration_ms":  248,
+        "trace_id":  "0660a94ef1059438875d01eb57b0d06b"
+    },
+    {
+        "status":  200,
+        "request":  15,
+        "duration_ms":  209,
+        "trace_id":  "86167a3cf763bc889c395b1c84a8ff38"
+    },
+    {
+        "status":  200,
+        "request":  16,
+        "duration_ms":  1736,
+        "trace_id":  "9003cdc277239d3e9809a9a65fbb47d7"
+    },
+    {
+        "status":  200,
+        "request":  17,
+        "duration_ms":  1757,
+        "trace_id":  "0d78e0335ad26978d653b3e01530749c"
+    },
+    {
+        "status":  200,
+        "request":  18,
+        "duration_ms":  199,
+        "trace_id":  "e2e807107a81accb6ebd7c645041fa2d"
+    },
+    {
+        "status":  200,
+        "request":  19,
+        "duration_ms":  1698,
+        "trace_id":  "629e283b3b0401601c9c87569e091332"
+    },
+    {
+        "status":  200,
+        "request":  20,
+        "duration_ms":  196,
+        "trace_id":  "d5e728fba113056f79697f3e22de3054"
+    }
+]

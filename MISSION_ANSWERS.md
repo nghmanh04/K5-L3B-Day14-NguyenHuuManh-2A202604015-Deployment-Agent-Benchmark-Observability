@@ -75,6 +75,8 @@ Compose declares agent, Redis, Qdrant and Nginx. Agent uses the internal network
 - A Render Key Value instance supplies Redis through the Web Service's private `REDIS_URL`; the service reports `environment=production`.
 - Public checks on 2026-11-26: `GET /health` returned **200**, `GET /ready` returned **200** with `{"ready":true}`, and `POST /ask` without an API key returned **401**. The responses are saved in `reports/render_smoke.json`. The account owner also ran `POST /ask` with the configured API key in the public `/docs` UI; the screenshot showed **200** and a JSON `answer`. The secret was not shared.
 
+Railway and Render both build the Dockerfile and use `/health` for liveness, but their config files express different platform behavior. `railway.toml` declares a Dockerfile builder plus deploy health-check timeout and retry policy; secrets and Redis are supplied separately in Railway settings. `render.yaml` declares a Web Service with the repository subdirectory as `rootDir`, the Dockerfile path, and the environment variables. Render can generate `AGENT_API_KEY` during Blueprint creation, while `REDIS_URL` uses `sync: false` so it is supplied privately in the dashboard. These differences reflect Railway's build/deploy sections versus Render's service-and-environment Blueprint model.
+
 ### Exercise 3.3 — Cloud Run pipeline
 
 `cloudbuild.yaml` describes a build/deploy pipeline: build a container image, publish it to the configured registry, then deploy that image as a Cloud Run service. `service.yaml` describes the service deployment settings, including container/runtime configuration, scaling and environment. Cloud Run injects the listening port; secrets should be supplied through platform secret configuration rather than committed values.

@@ -64,6 +64,7 @@ The quality-gate workflow is `.github/workflows/eval.yml`; it runs v2 against th
 
 - [x] Grafana dashboard screenshot: `screenshots/grafana-dashboard.png`.
 - [x] Jaeger slow trace search (>1 s): `screenshots/jaeger-slow-trace.png`.
+- [x] Jaeger slow trace detail (LLM span 1,689 ms): `screenshots/jaeger-slow-trace-detail.png`.
 - [x] Jaeger error traces (`error=true`): `screenshots/jaeger-error-trace.png`.
 - [x] Prometheus screenshot with `AgentHighErrorRate` and `AgentHighLatencyP95` firing: `screenshots/prometheus-alert-firing.png`.
 - [x] Prometheus screenshot with `LLMCostBurnRateHigh` firing: `screenshots/prometheus-cost-alert-firing.png`.
@@ -86,7 +87,12 @@ Experiment E is a semantic quality failure; detect it with golden-dataset evalua
 
 ### 4.3 Trace investigation
 
-- Agent logs emitted JSON records with `trace_id`, `span_id`, request ID, route, status, latency and model usage. A usable Jaeger trace detail was not captured, so trace-level span duration and the longest span remain unreported.
+- Slow trace ID: `4505f5034066da84e1c80b4ac7e7b014`. Jaeger measured the `POST /ask` root span at **1,710.532 ms**. The longest operation span was `chat mock-llm-small` at **1,689.155 ms**, or **98.75%** of the root span; `agent.retrieve_context` took 18.350 ms. The detail screenshot is `screenshots/jaeger-slow-trace-detail.png`, and the raw trace is `reports/jaeger_slow_trace.json`.
+- The matching JSON log (`reports/jaeger_slow_log.jsonl`) has the same `trace_id` and reports `llm_ms=1689.0` and request latency `ms=1709.8`:
+
+```json
+{"ts": "2026-11-26T11:45:06.535536+00:00", "level": "INFO", "service": "observable-agent", "instance": "d15b40669e82", "event": "llm_call", "trace_id": "4505f5034066da84e1c80b4ac7e7b014", "span_id": "2e3de898fc79f6de", "request_id": "0b9e06ab8052", "model": "mock-llm-small", "agent_version": "v2", "input_tokens": 79, "output_tokens": 46, "cost_usd": 3.9e-05, "llm_ms": 1689.0}
+```
 
 ## 5. Benchmark scaling (production, Locust headless, 100 users, 2 minutes)
 
